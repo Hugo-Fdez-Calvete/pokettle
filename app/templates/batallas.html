@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Batalla Pokettle{% endblock %}
+
+{% block content %}
+<section class="body-batallas">
+  
+  <div class="battle-screen">
+      <!-- Campo de batalla -->
+      <div class="pokemon-display">
+        
+        <!-- Rival -->
+        <div class="rival-pokemon-area">
+          <img src="{{ rival_pokemon.sprites.front_default }}" alt="{{ rival_pokemon.name }}" class="rival-sprite">
+
+
+          <div class="hp-box rival-hp-box">
+            <h4 class="pokemon-name-rival">{{ rival_pokemon.name|capitalize }}</h4>
+            <span class="rival-level-text">
+              Lv{{ rival_pokemon.level if rival_pokemon.level is defined else '?' }}
+            </span>
+            <div class="hp-bar-outer">
+              <progress class="rival-health-bar" value="{{ battle_state.vida_rival }}" max="{{ battle_state.max_vida_rival }}"></progress>
+            </div>
+            <span class="health-text">{{ battle_state.vida_rival }}/{{ battle_state.max_vida_rival }} PS</span>
+          </div>
+        </div>
+        
+        <!-- Jugador -->
+        <div class="my-pokemon-area">
+          <img src="{{ pokemon.sprites.back_default }}" alt="{{ pokemon.name }} espalda" class="my-sprite">
+
+
+          <div class="hp-box player-hp-box">
+            <h4 class="pokemon-name-my">{{ pokemon.name|capitalize }}</h4>
+            <span class="player-level-text">
+              Lv{{ pokemon.level if pokemon.level is defined else '?' }}
+            </span>
+            <div class="hp-bar-outer">
+              <progress class="my-health-bar" value="{{ battle_state.vida_jugador }}" max="{{ battle_state.max_vida_jugador }}"></progress>
+            </div>
+            <span class="health-text">{{ battle_state.vida_jugador }}/{{ battle_state.max_vida_jugador }} PS</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controles y registro -->
+      <div class="battle-controls-container">
+        
+        <!-- Log -->
+        <div class="battle-log">
+          {% if not battle_state.ganador %}
+              <p class="log-entry action-prompt">
+                ¿Qué hará <strong>{{ pokemon.name|capitalize }}</strong>?
+              </p>
+          {% else %}
+              <p class="log-entry win-loss-message {% if battle_state.ganador == pokemon.name %}text-green{% else %}text-red{% endif %}">
+                {% if battle_state.ganador == pokemon.name %}
+                  ¡{{ pokemon.name|capitalize }} ganó!
+                {% else %}
+                  ¡{{ battle_state.ganador|capitalize }} ganó!
+                {% endif %}
+              </p>
+          {% endif %}
+          
+          <div class="log-messages">
+            {% for entry in battle_state.log|reverse %}
+              <p class="log-entry">{{ entry|safe }}</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Botones de ataque -->
+        <div class="battle-actions">
+          {% if not battle_state.ganador %}
+            <form method="post" class="attack-grid">
+              <input type="hidden" name="accion" value="atacar">
+              {% for move in battle_state.ataques_jugador %}
+                <button type="submit" name="ataque" value="{{ move.name }}" class="attack-button">
+                  <span class="move-name">{{ move.name|replace('-', ' ')|capitalize }}</span>
+                  <div class="move-info">
+                    <span>Poder: {{ move.power if move.power is defined else '-' }}</span>
+                    <span>Precisión: {{ move.accuracy if move.accuracy is defined else '-' }}%</span>
+                  </div>
+                </button>
+              {% endfor %}
+            </form>
+          {% else %}
+            <!-- Fin de batalla -->
+            <div class="end-battle-options">
+                <form method="post" style="margin-top: 1.5rem;">
+                  <input type="hidden" name="accion" value="nueva_batalla">
+                  <button type="submit" class="attack-button new-battle-btn">
+                    Empezar Otra Batalla
+                  </button>
+                </form>
+                <a href="{{ url_for('pokemons_bp.pokemons') }}" class="attack-button secondary-btn">
+                  Seleccionar otro Pokémon
+                </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+  </div>
+
+</section>
+{% endblock %}

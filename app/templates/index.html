@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<div class="body-index">
+  <img src="{{ url_for('static', filename='img/Pokettle.png') }}" alt="Pokémon" class="pokemon-image">
+  <div class="form-box">
+    <p class="subtitle" style="margin-top: 25px;">
+      Prepárate para explorar a tus Pokémon favoritos y descubrir sus habilidades. Registrate aquí abajo.
+    </p>
+    <form method="POST" action="/">
+      {{ form.hidden_tag() }}
+      <p>
+        {{ form.nombre.label }}<br>
+        {{ form.nombre(size=30) }}<br>
+        {{ form.password.label }}<br>
+        {{ form.password(size=30) }}
+        {% for error in form.nombre.errors %}
+          <span style="color:red;">{{ error }}</span><br>
+        {% endfor %}
+      </p>
+      {% for error in form.password.errors %}
+          <span style="color:red;">{{ error }}</span><br>
+        {% endfor %}
+      </p>
+      
+      <p>{{ form.enviar(class_="btn-primary") }}</p>
+      
+    </form>
+  </div>
+</div>
+
+<div class="fixed-lottie-background">
+    <dotlottie-wc
+        src="https://lottie.host/4aa7d7a3-b98f-4792-9bb1-3d2afeca903f/Du11qduXpd.lottie"
+        style="width: 400px; height: 400px;"
+        autoplay
+    ></dotlottie-wc>
+</div>
+
+{% endblock %}

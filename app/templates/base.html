@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Pokettle{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<script
+  src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js"
+  type="module"
+></script>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="{{ url_for('pokemons_bp.home') }}" class="navbar-logo">
+        <img src="{{ url_for('static', filename='img/Pokettle.png') }}" alt="Pokettle Logo">
+      </a>
+      <div class="navbar-links">
+        <a href="{{ url_for('pokemons_bp.home') }}">Inicio</a>
+        {% if session.trainer %}
+          <a href="{{ url_for('pokemons_bp.pokemons') }}">Pokémons</a>
+          <a href="{{ url_for('pokemons_bp.logout') }}">Cerrar Sesion</a>
+        {% else %}
+          <a href="{{ url_for('pokemons_bp.registro') }}">Registrarse</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer-portada">
+    <p>Proyecto Pokettle &copy; 2025</p>
+  </footer>
+  <script>
+    const typeColors = {
+      fire: '#ff6b6b', water: '#00a8ff', grass: '#43a047', electric: '#ffcb05',
+      psychic: '#e056fd', ice: '#74ebd5', ground: '#c79a63', rock: '#a1887f',
+      flying: '#74b9ff', bug: '#a3cb38', poison: '#9b59b6', fighting: '#d35400',
+      ghost: '#6c5ce7', dragon: '#4b7bec', dark: '#2f3640', steel: '#95a5a6', fairy: '#f78fb3'
+    };
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".card").forEach(card => {
+        const types = Array.from(card.querySelectorAll(".pokemon-type")).map(el => el.classList[1]);
+        if (types.length > 0) {
+          const color1 = typeColors[types[0]] || "#555";
+          const color2 = types[1] ? typeColors[types[1]] : color1;
+          card.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+        }
+      });
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+      const detailSection = document.querySelector(".pokemons-detail-section");
+      if (!detailSection) return;
+      const typeText = detailSection.innerText.toLowerCase();
+      const foundTypes = Object.keys(typeColors).filter(t => typeText.includes(t));
+      if (foundTypes.length > 0) {
+        const color1 = typeColors[foundTypes[0]] || "#333";
+        const color2 = foundTypes[1] ? typeColors[foundTypes[1]] : "#111";
+        detailSection.style.background = `linear-gradient(160deg, ${color1}, ${color2})`;
+      }
+    });
+  </script>
+</body>
+</html>

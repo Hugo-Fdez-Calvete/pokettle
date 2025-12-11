@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ pokemon.name|capitalize }}{% endblock %}
+
+{% block content %}
+<section class="pokemons-detail-section">
+  <div class="detail-container">
+    <h2 class="title">{{ pokemon.name|capitalize }}</h2>
+
+    <div class="pokemon-images">
+      <img src="{{ pokemon.sprites.front_default }}" alt="{{ pokemon.name }}">
+      <img src="{{ pokemon.sprites.back_default }}" alt="{{ pokemon.name }} espalda">
+    </div>
+
+    <div class="detail-columns">
+      <div class="detail-box">
+        <h3>Características</h3>
+        <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+        <p><strong>Peso:</strong> {{ pokemon.weight }} ({{ categoria_peso }})</p>
+        <p><strong>Tipo:</strong> {{ pokemon.types | join(", ")|capitalize }}</p>
+      </div>
+
+      <div class="detail-box">
+        <h3>Ataques</h3>
+        <ul>
+          {% for move in pokemon.moves %}
+          <li>{{ move.name|capitalize }} ({{ move.type|capitalize }}) - Poder: {{ move.power|default("N/A") }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="detail-box">
+        <h3>Estadísticas</h3>
+        <ul>
+          {% for stat in pokemon.stats %}
+          <li>{{ stat.name|capitalize }}: 
+            <progress value="{{ stat.value }}" max="200"></progress> {{ stat.value }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <a href="{{ url_for('pokemons_bp.pokemons') }}" class="btn-secondary">Volver al listado</a>
+  </div>
+</section>
+{% endblock %}

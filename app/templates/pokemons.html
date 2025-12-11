@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Listado de Pokémons{% endblock %}
+
+{% block content %}
+<section class="body-pokemons">
+  <div class="container">
+    <h2 class="title">Listado de Pokémons</h2>
+    <h3 class="subtitle">Bienvenido: {{ session.trainer }}</h3>
+
+    <div class="form-box">
+        <form method="POST" action="{{ url_for('pokemons_bp.pokemons') }}">
+          {{ form.hidden_tag() }}
+          <p>
+            {{ form.pokemon.label }}<br>
+            {{ form.pokemon(size=30) }}
+            {% for error in form.pokemon.errors %}
+              <span style="color:red;">{{ error }}</span><br>
+            {% endfor %}
+          </p>
+          <p>{{ form.enviar(class_="btn-primary") }}</p>
+        </form>
+
+
+        {% if errores %}
+          <ul class="error-list">
+            {% for error in errores %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+    </div>
+
+    <div class="card-grid">
+      {% for p in pokemons %}
+      <div class="card">
+        <img src="{{ p.sprites.front_default }}" alt="{{ p.name }}">
+        <h4>{{ p.name }}</h4>
+
+        <div class="type-tags">
+          {% for tipo in p.types %}
+          <span class="pokemon-type {{ tipo|lower }}">{{ tipo|capitalize }}</span>
+          {% endfor %}
+        </div>
+
+        <a href="{{ url_for('pokemons_bp.pokemon_detail', id=p.id) }}" class="btn-secondary small-btn">
+          Ver detalles
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
